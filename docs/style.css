@@ -1,0 +1,203 @@
+:root {
+  color-scheme: dark;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #000;
+  color: #f4f4f5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: #000; }
+body { overflow-x: hidden; overflow-y: auto; }
+.space {
+  position: fixed; inset: 0; overflow: hidden; isolation: isolate;
+  background: #000 url('./void-poster.webp') center center / cover no-repeat;
+}
+.space-video {
+  width: 100%; height: 100%; position: absolute; inset: 0;
+  object-fit: cover; display: block;
+}
+.space::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 48%, rgba(0,0,0,.90) 0%, rgba(0,0,0,.73) 15%, rgba(0,0,0,.29) 33%, rgba(0,0,0,.18) 58%, rgba(0,0,0,.67) 100%), rgba(0,0,0,.18);
+}
+.profile {
+  position: relative; z-index: 1;
+  min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: center; justify-content: center;
+  padding: max(72px, env(safe-area-inset-top)) 20px max(32px, env(safe-area-inset-bottom));
+  text-align: center;
+}
+.identity {
+  position: relative;
+  opacity: 0; transform: translateY(6px);
+  transition: opacity 1s ease, transform 1s cubic-bezier(.2,.8,.2,1);
+  width: min(100%, 380px);
+  margin-top: -1.5vh;
+}
+body.ready .identity { opacity: 1; transform: translateY(0); }
+h1 {
+  font-size: clamp(2.1rem, 6.3vw, 3.6rem);
+  margin: 0 0 12px;
+  line-height: 1.08; font-weight: 600;
+  letter-spacing: -.075em;
+  color: #f7f7f8;
+  text-shadow: 0 3px 22px #000, 0 0 42px rgba(181,207,255,.16);
+}
+.flag {
+  display: inline-block; width: .46em; height: .31em; vertical-align: .09em;
+  margin-left: .10em; border-radius: .035em; overflow: hidden;
+  color: transparent; text-shadow: none; text-indent: -9999px;
+  background: linear-gradient(to right,#009246 0 33.333%,#f3f4f5 33.333% 66.666%,#ce2b37 66.666% 100%);
+}
+.phrases {
+  display: grid; gap: 3px; margin: 0 0 25px;
+  color: #cbd0da; font: 400 .92rem/1.5 ui-monospace, Consolas, monospace;
+  text-shadow: 0 2px 10px #000;
+}
+.phrases p { margin: 0; }
+.social-links { display: grid; gap: 10px; width: 100%; }
+.link-card, .spotify-card {
+  border: 1px solid rgba(215,229,255,.18);
+  background: rgba(10,13,18,.74);
+  border-radius: 13px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 30px #0003;
+}
+.link-card {
+  min-height: 69px; padding: 10px 16px 10px 12px;
+  display: flex; align-items: center; gap: 13px;
+  text-align: left; text-decoration: none; color: #f4f5f7;
+  transition: background .2s, border-color .2s, transform .2s;
+}
+.link-card:hover,.link-card:focus-visible {
+  background: rgba(28,33,45,.92);
+  border-color: rgba(211,224,255,.52);
+  transform: translateY(-2px);
+}
+.link-card:active { transform: scale(.98); }
+.link-card:focus-visible,.sound-toggle:focus-visible { outline: 2px solid #c8d7fa; outline-offset: 3px; }
+.brand-mark {
+  display: grid; place-items:center; flex: 0 0 43px; width:43px;height:43px;
+  border-radius:10px; background:#181b23; border:1px solid #ffffff12;
+  color:#f6f6f6; font: bold 30px/1 Arial,sans-serif;
+}
+.tiktok { text-shadow: -1px 0 #83d8ed,1px 1px #d8859f; }
+.instagram i {
+  display:block; width:23px; height:23px; border:2px solid #f2f3f7; border-radius:7px; position:relative;
+}
+.instagram i::before { content:''; position:absolute; left:5px;top:5px;width:9px;height:9px;border:2px solid #f2f3f7;border-radius:50%; }
+.instagram i::after { content:''; position:absolute;top:3px;right:3px;width:3px;height:3px;border-radius:50%;background:#f2f3f7; }
+.spotify { background:#101e17; border-color:#2b4738; display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px; }
+.spotify i { display:block;width:23px;height:7px;border-top:2.5px solid #9be3b6;border-radius:50%; transform:rotate(9deg); }
+.spotify i:nth-child(2) {width:20px} .spotify i:nth-child(3) {width:16px}
+.card-text { display:grid; gap:5px; min-width:0; }
+.card-text strong { font-size: 1rem; font-weight: 600; }
+.card-text>span { font-size:.8rem; color:#aeb5c1; font-family:ui-monospace,Consolas,monospace; }
+.spotify-card { overflow:hidden; text-align:left; }
+.spotify-link { border:0; background:transparent;box-shadow:none;border-radius:12px; }
+.spotify-link:hover,.spotify-link:focus-visible { transform:none; }
+.spotify-link:focus-visible { outline-offset:-3px; }
+.now-playing {
+  display:grid; gap:6px; margin:0 13px 13px; padding:12px;
+  border-radius:8px; background:#07090d; border:1px solid #ffffff0e;
+}
+.playback-status { color:#a0c6af; font-size:.78rem; font-weight:600; }
+.track-placeholder { font-size:.84rem; color:#a9afbb; line-height:1.4; }
+.sound-toggle {
+  position:fixed; top:max(15px,env(safe-area-inset-top)); right:16px; z-index:12;
+  display:inline-flex;align-items:center;gap:7px; min-height:36px;
+  border:1px solid #ffffff22; border-radius:8px; background:#080a10b3;
+  padding:7px 11px;color:#c8cdd7; font:inherit;font-size:.78rem;cursor:pointer;
+}
+.sound-toggle:hover { background:#1e2530; color:#fff; }
+.speaker-mark { display:inline-block; width:13px;height:12px; background:currentColor;clip-path:polygon(0 33%,35% 33%,75% 0,75% 100%,35% 67%,0 67%); }
+.sound-toggle[aria-pressed="true"] { color:#e5ebf8;border-color:#b1c5e955; }
+.intro {
+  position: fixed; inset: 0; z-index: 10; background: #000; display: grid; place-items: center;
+  opacity: 1; transition: opacity .55s ease; pointer-events: auto; overflow: hidden;
+}
+.intro.leaving { opacity: 0; pointer-events: none; }
+.intro-video { display:block; width: 100%; height: 100%; object-fit: contain; background: black; }
+@media (max-width: 600px) {
+  .space-video { object-fit: cover; }
+  .space::after { background: radial-gradient(ellipse at center, #000d 0%, #000a 27%, #0003 62%, #0009 100%); }
+  .identity { margin-top: 0; }
+  h1 { margin-bottom: 10px; }
+  .phrases { margin-bottom: 21px; }
+  .social-links { gap: 9px; }
+  .link-card { padding: 10px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro, .space-video { display: none; }
+  .identity { opacity: 1; transform: none; transition: none; }
+  .link-card { transition: none; }
+}
+
+/* VIDRO: contraste, borda luminosa, refração suave e fallback sem backdrop-filter. */
+@font-face {font-family: "Machado";src:url('./arial-narrow-italic.ttf') format('truetype');font-style:italic;font-weight:normal;font-display:swap;}
+:root {font-family:"Machado",Arial,sans-serif;font-style:italic;}
+.profile {padding-top: max(36px,env(safe-area-inset-top));}
+h1 {font-family:"Machado",Arial,sans-serif;font-weight:400;font-size:clamp(2.85rem,8vw,4.45rem);letter-spacing:-.025em;}
+.phrases {font-family:inherit;font-size:1.17rem;letter-spacing:.01em;}
+.card-text strong {font-family:inherit;font-weight:400;font-size:1.42rem;line-height:1;}
+.card-text>span {font-family:inherit;font-size:1rem;color:#d2d6df;}
+.brand-mark {background:transparent;border:0;border-radius:0;color:#fff;flex-basis:42px;}
+.brand-mark svg {width:29px;height:29px;display:block;filter:drop-shadow(0 1px 7px #ffffff1f);}
+.link-card,.spotify-card {
+  position:relative;isolation:isolate;overflow:hidden;
+  border:1px solid rgba(230,241,255,.31);
+  background:linear-gradient(145deg,rgba(185,207,237,.16) 0%,rgba(40,52,72,.45) 36%,rgba(7,12,22,.70) 75%,rgba(107,137,191,.18) 100%);
+  border-radius:21px;
+  box-shadow:inset 0 1px 1px #ffffff55,inset 0 -1px 2px #b1d5ff20,inset 1px 0 9px #b4d3ff17,0 9px 24px #0007;
+  -webkit-backdrop-filter:blur(15px) saturate(1.35);
+  backdrop-filter:blur(15px) saturate(1.35);
+}
+.link-card::before,.spotify-card::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(112deg,#ffffff22 0%,#ffffff06 18%,transparent 36%,transparent 77%,#b8d4ff12 100%);
+  border-radius:inherit;
+}
+.link-card:hover,.link-card:focus-visible {background:linear-gradient(140deg,#a7c4f044,#132035d9 59%,#7996c234);border-color:#d3e2ff99;transform:translateY(-2px);}
+.spotify-link {border:0;box-shadow:none;background:transparent;border-radius:20px;backdrop-filter:none;-webkit-backdrop-filter:none;}
+.spotify-link::before {display:none;}
+.spotify-link:hover,.spotify-link:focus-visible {transform:none;background:#ffffff12;}
+.now-playing {background:linear-gradient(145deg,#ffffff0c,#02040aaa);border:1px solid #ffffff1c;border-radius:13px;}
+.playback-status {font-size:.9rem;color:#e1e5ed;font-weight:400;}
+.track-placeholder {font-size:1rem;color:#b5c0d0;}
+.now-track {display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none;color:#fff;}
+.now-track img {width:46px;height:46px;object-fit:cover;border-radius:7px;}
+.now-track-text {display:grid;gap:2px;min-width:0;}
+.now-track-text strong {font-size:1.17rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400;}
+.now-track-text small {font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#c5cbd7;}
+.track-action {font-size:.94rem;color:#e2e7f5;text-decoration:underline;text-underline-offset:3px;}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .link-card,.spotify-card {background:linear-gradient(145deg,#273344f2,#101722ee 56%,#172336eb);}
+  .spotify-link {background:transparent;}
+}
+.now-playing button.track-action {background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline;color:#b9c4d8;font-size:.94rem;}
+.now-playing form {margin:0;}
+
+/* A faixa aparece sem rótulos extras; controles seguem disponíveis em URLs de administração. */
+.now-playing[hidden] {display:none;}
+@media (orientation:portrait) {
+  .intro-video,.space-video {object-fit:contain;object-position:center;}
+  .space {background-image:url('./void-poster-portrait.webp?v=4');background-size:contain;}
+}
+/* A rosa fica legível atrás dos cards sem perder o contraste do perfil. */
+body[data-scene="rose"] .space::after {
+  background:radial-gradient(ellipse at center,#0008 0%,#0005 32%,#0002 59%,#0008 100%);
+}
+/* A composição maior continua inteira em telas altas e ultrawide. */
+body[data-scene="rose"] .intro-video,
+body[data-scene="rose"] .space-video {object-fit:contain;object-position:center;}
+body[data-scene="rose"] .space {background-size:contain;}
+/* A flor totalmente aberta continua visível depois da assinatura. */
+body[data-scene="rose"] .space::after {
+  background:radial-gradient(ellipse at center,#0005 0%,#0002 45%,transparent 78%);
+}
+body[data-scene="amen"] .intro-video,
+body[data-scene="amen"] .space-video {object-fit:contain;object-position:center;}
+body[data-scene="amen"] .space {background-size:contain;}
+body[data-scene="amen"] .space::after {background:radial-gradient(ellipse at center,#0008 0%,#0003 46%,transparent 80%);}
+body[data-scene="amen"] .space::after {background:radial-gradient(ellipse at center,#0005 0%,#0002 46%,transparent 80%);}
