@@ -8,13 +8,13 @@
   let endTimer;
   let backgroundLoaded = false;
   const portrait = window.matchMedia('(orientation: portrait)').matches;
-  // Calendar-day alternation, identical for visitors in every time zone.
-  const dateParts = new Intl.DateTimeFormat('en-CA', {timeZone:'America/Fortaleza',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
-  const get = name => Number(dateParts.find(p => p.type === name).value);
-  const day = Math.round(Date.UTC(get('year'),get('month')-1,get('day'))/86400000);
-  const cycle = ((day - Math.round(Date.UTC(2026,11,18)/86400000)) % 3 + 3) % 3;
+  const themes = ['amen','void','rose'];
+  let previous = '';
+  try { previous = sessionStorage.getItem('machadoxz.scene') || ''; } catch {}
+  const choices = themes.filter(t => t !== previous);
+  const theme = choices[Math.floor(Math.random() * choices.length)];
+  try { sessionStorage.setItem('machadoxz.scene', theme); } catch {}
   const suffix = portrait ? '-portrait' : '';
-  const theme = ['amen','void','rose'][cycle];
   const poster = `./${theme}-poster${suffix}.webp?v=9`;
   document.body.dataset.scene = theme;
   background.poster = poster;

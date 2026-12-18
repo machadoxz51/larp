@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090a0d">
+<meta name="robots" content="noindex,nofollow">
+<title>painel — machadoxz</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./painel.css?v=1">
+<script src="./painel.js?v=1" defer></script>
+</head>
+<body>
+<div class="scene" id="scene" aria-hidden="true"><video id="sceneVideo" autoplay loop muted playsinline preload="none" disablepictureinpicture></video></div>
+<main id="lockScreen" class="lock-screen">
+  <section class="lock-card glass">
+    <a class="back" href="./">‹ voltar ao perfil</a>
+    <div class="lock-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></div>
+    <h1>machadoxz<span class="flag" aria-label="Itália"></span></h1>
+    <p class="sub">digite seu PIN</p>
+    <form id="pinForm" autocomplete="off">
+      <label class="sr-only" for="pin">PIN de quatro dígitos</label>
+      <input id="pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" placeholder="••••" aria-describedby="pinStatus" required>
+      <p id="pinStatus" class="pin-status" aria-live="polite"></p>
+      <button class="primary" type="submit">entrar</button>
+    </form>
+    <p class="local-notice">acesso local · neste navegador</p>
+  </section>
+</main>
+<div id="dashboard" hidden>
+  <header class="top glass">
+    <div class="brand"><span class="brand-icon">m.</span><div><strong>machadoxz<span class="flag" aria-label="Itália"></span></strong><small>painel administrativo</small></div></div>
+    <div class="top-actions"><a class="button quiet" href="./">perfil</a><button class="button quiet" id="lockButton">bloquear</button></div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar glass">
+      <nav aria-label="Seções do painel" id="nav">
+        <button class="tab active" data-tab="overview"><span>◈</span> visão geral</button>
+        <button class="tab" data-tab="sales"><span>↗</span> vendas</button>
+        <button class="tab" data-tab="expenses"><span>↘</span> gastos</button>
+        <button class="tab" data-tab="goals"><span>◎</span> metas</button>
+        <button class="tab" data-tab="notes"><span>▤</span> anotações</button>
+      </nav>
+      <div class="storage"><span class="storage-dot"></span> dados neste dispositivo<br><button id="exportBtn" class="text-button">exportar backup</button><button id="importBtn" class="text-button">importar backup</button><input id="importFile" type="file" accept="application/json,.json" hidden></div>
+    </aside>
+    <main class="content">
+      <section class="heading">
+        <div><h1 id="pageTitle">visão geral</h1><p id="pageDescription">acompanhe os resultados dos seus projetos.</p></div>
+        <div class="page-actions"><label class="month-label">período <input id="month" type="month"></label><button class="primary" id="addSale">+ nova venda</button></div>
+      </section>
+      <p class="notice" id="notice" role="status" aria-live="polite" hidden></p>
+      <section id="overview" class="view">
+        <div class="metric-grid">
+          <article class="glass metric"><span>faturamento recebido</span><strong id="revenue">R$ 0,00</strong><small id="paidCount">0 vendas pagas</small></article>
+          <article class="glass metric"><span>lucro</span><strong id="profit">R$ 0,00</strong><small>recebido menos gastos</small></article>
+          <article class="glass metric"><span>gastos</span><strong id="spending">R$ 0,00</strong><small id="expenseCount">0 despesas</small></article>
+          <article class="glass metric"><span>a receber</span><strong id="pending">R$ 0,00</strong><small id="pendingCount">0 vendas pendentes</small></article>
+        </div>
+        <div class="overview-grid">
+          <article class="glass section-card chart-card">
+            <div class="section-head"><div><h2>movimentação</h2><p>últimos 6 meses</p></div><div class="legend"><span class="income-key"></span> recebido <span class="expense-key"></span> gastos</div></div>
+            <div id="chart" class="chart" aria-label="Gráfico de receitas e despesas mensais"></div>
+          </article>
+          <article class="glass section-card goal-card">
+            <div class="section-head"><h2>meta do mês</h2><button class="text-button" data-tab="goals">editar</button></div>
+            <div class="goal-ring" id="goalRing"><div><strong id="goalPercent">0%</strong><small>concluído</small></div></div>
+            <div class="goal-detail"><span id="goalCurrent">R$ 0,00</span><span id="goalTarget">sem meta</span></div>
+            <button class="button wide" id="shareBtn">gerar card de ganhos</button>
+          </article>
+        </div>
+        <article class="glass section-card"><div class="section-head"><h2>vendas recentes</h2><button class="text-button" data-tab="sales">ver todas</button></div><div id="recentSales" class="list"></div></article>
+      </section>
+      <section id="sales" class="view" hidden><article class="glass section-card"><div class="section-head"><div><h2>vendas do período</h2><p>registre os sites que você vendeu.</p></div><button class="primary" data-add="sale">+ venda</button></div><div id="salesList" class="list"></div></article></section>
+      <section id="expenses" class="view" hidden><article class="glass section-card"><div class="section-head"><div><h2>despesas do período</h2><p>domínios, hospedagem e outros custos.</p></div><button class="primary" data-add="expense">+ gasto</button></div><div id="expensesList" class="list"></div></article></section>
+      <section id="goals" class="view" hidden><article class="glass section-card goal-edit"><h2>meta de faturamento</h2><p>defina quanto deseja receber no mês selecionado.</p><form id="goalForm"><label>valor da meta (R$)<input id="goalInput" type="number" inputmode="decimal" min="0" max="99999999" step=".01" required placeholder="0,00"></label><button class="primary" type="submit">salvar meta</button></form><p id="goalInfo" class="sub"></p></article></section>
+      <section id="notes" class="view" hidden><article class="glass section-card"><div class="section-head"><div><h2>anotações</h2><p>ideias, tarefas e lembretes.</p></div><button class="primary" data-add="note">+ nota</button></div><div id="notesList" class="note-grid"></div></article></section>
+    </main>
+  </div>
+</div>
+<dialog id="editDialog" class="glass modal">
+  <form id="editForm">
+    <div class="section-head"><h2 id="editTitle">nova venda</h2><button type="button" class="icon-button" id="closeDialog" aria-label="Fechar">×</button></div>
+    <label id="nameLabel">projeto<input id="recordName" maxlength="100" required placeholder="ex.: landing page"></label>
+    <label id="clientField">cliente / apelido (opcional)<input id="recordClient" maxlength="80" placeholder="nome ou referência"></label>
+    <div id="moneyFields" class="split"><label>valor (R$)<input id="recordAmount" type="number" inputmode="decimal" min=".01" max="99999999" step=".01" required></label><label>data<input id="recordDate" type="date" required></label></div>
+    <label id="statusField">pagamento<select id="recordStatus"><option value="paid">pago</option><option value="pending">pendente</option></select></label>
+    <label id="bodyLabel">observações<textarea id="recordBody" rows="4" maxlength="2000" placeholder="detalhes opcionais"></textarea></label>
+    <button class="primary wide" type="submit">salvar</button>
+  </form>
+</dialog>
+<dialog id="shareDialog" class="glass modal share-modal">
+  <div class="section-head"><h2>card de ganhos</h2><button class="icon-button" id="closeShare" aria-label="Fechar">×</button></div>
+  <canvas id="shareCanvas" width="1080" height="1080" aria-label="Card de ganhos para compartilhar"></canvas>
+  <p class="sub">o card não inclui nomes de clientes nem anotações.</p>
+  <div class="split"><button id="downloadCard" class="primary">baixar PNG</button><button id="nativeShare" class="button">compartilhar</button></div>
+</dialog>
+</body>
+</html>
