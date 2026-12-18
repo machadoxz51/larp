@@ -221,7 +221,7 @@ function drawShare(){
   ctx.strokeStyle='#ffffff22';ctx.lineWidth=2;
   for(let r=160;r<650;r+=42){ctx.beginPath();ctx.ellipse(850,100,r,r*.42,-.55,0,Math.PI*2);ctx.stroke();}
   ctx.fillStyle='#ffffff0c';ctx.fillRect(64,260,952,615);ctx.strokeStyle='#ffffff25';ctx.strokeRect(64,260,952,615);
-  function txt(t,x,y,size,color='#f3f3f5',weight=500){ctx.fillStyle=color;ctx.font=weight+' '+size+'px Arial';ctx.fillText(t,x,y,Math.max(40,1080-x-65));}
+  function txt(t,x,y,size,color='#f3f3f5',weight=500){ctx.fillStyle=color;ctx.font='italic '+weight+' '+size+'px Machado, Arial Narrow, Arial';ctx.fillText(t,x,y,Math.max(40,1080-x-65));}
   txt('machadoxz',68,122,68,'#fff',700);
   ctx.fillStyle='#009246';ctx.fillRect(460,90,20,40);ctx.fillStyle='#f3f3f3';ctx.fillRect(480,90,20,40);ctx.fillStyle='#ce2b37';ctx.fillRect(500,90,20,40);
   txt(fullMonth(month),72,183,30,'#b4b9c7');txt('faturamento recebido',110,338,35,'#bac1cf');txt(money(s.revenue),110,470,96,'#fff',700);
@@ -229,7 +229,7 @@ function drawShare(){
   txt('vendas pagas',110,753,30,'#bac1cf');txt(String(s.paid.length),110,820,60,'#fff',650);
   txt('machadoxz · resultados do mês',70,983,28,'#b4b9c7');
 }
-$('shareBtn').addEventListener('click',()=>{if(!unlocked)return;drawShare();$('shareDialog').showModal();});
+$('shareBtn').addEventListener('click',async()=>{if(!unlocked)return;try{await document.fonts?.load('italic 400 68px Machado');}catch{}if(!unlocked)return;drawShare();$('shareDialog').showModal();});
 $('closeShare').addEventListener('click',()=>$('shareDialog').close());
 const cardName=()=> 'machadoxz-ganhos-'+month+'.png';
 $('downloadCard').addEventListener('click',()=>{if(unlocked)$('shareCanvas').toBlob(b=>{if(b)download(b,cardName());},'image/png');});
